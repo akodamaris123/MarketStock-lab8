@@ -42,7 +42,6 @@ function saleService(db, { productRepo, saleRepo, customerRepo }) {
       let customerId = null;
       if (paymentMethod === "credit") {
         customerId = customerRepo.findOrCreate(customer.name, customer.phone);
-        customerRepo.addToBalance(customerId, total);
       }
       const saleId = saleRepo.insert({ userId, customerId, paymentMethod, total });
       for (const { product, quantity } of lines) {
